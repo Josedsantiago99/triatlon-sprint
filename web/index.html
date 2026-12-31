@@ -23,6 +23,51 @@
       <a class="boton" href="https://github.com/Josedsantiago99/triatlon-sprint/issues/new?template=sesion.yml">Registrar sesión</a>
     </section>
 
+    <section aria-labelledby="titulo-esta-semana">
+      <h2 id="titulo-esta-semana">Mi semana de entrenamiento</h2>
+      <table class="tabla">
+        <thead><tr><th scope="col">Disciplina</th><th scope="col">Distancia</th><th scope="col">Tiempo</th><th scope="col">Sesiones</th></tr></thead>
+        <tbody id="esta-semana"></tbody>
+      </table>
+      <p id="esfuerzo-semana" class="suave"></p>
+    </section>
+
+    <div id="graficas" hidden>
+      <section aria-labelledby="titulo-volumen">
+        <h2 id="titulo-volumen">Tiempo por semana</h2>
+        <ul class="leyenda">
+          <li><i style="--color: var(--natacion)"></i>Natación</li>
+          <li><i style="--color: var(--bici)"></i>Bici</li>
+          <li><i style="--color: var(--carrera)"></i>Carrera</li>
+        </ul>
+        <div id="grafica-volumen" class="grafica"></div>
+        <details>
+          <summary>Ver volumen en tabla</summary>
+          <div class="desplazable">
+            <table class="tabla">
+              <thead><tr><th scope="col">Semana</th><th scope="col">Nado</th><th scope="col">Bici</th><th scope="col">Carrera</th><th scope="col">Tiempo</th><th scope="col">Esfuerzo</th></tr></thead>
+              <tbody id="tabla-volumen"></tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+
+      <section aria-labelledby="titulo-ritmos">
+        <h2 id="titulo-ritmos">Ritmo por sesión</h2>
+        <p class="suave">Más arriba es más rápido.</p>
+        <div id="graficas-ritmo"></div>
+        <details>
+          <summary>Ver ritmos en tabla</summary>
+          <div class="desplazable">
+            <table class="tabla">
+              <thead><tr><th scope="col">Fecha</th><th scope="col">Sesión</th><th scope="col">Ritmo</th></tr></thead>
+              <tbody id="tabla-ritmos"></tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+    </div>
+
     <section aria-labelledby="titulo-distancias">
       <h2 id="titulo-distancias">El evento</h2>
       <ul id="distancias" class="distancias"></ul>
@@ -34,6 +79,7 @@
       <p id="sin-sesiones" hidden>Todavía no hay sesiones. Registra la primera cuando termines de entrenar.</p>
     </section>
   </main>
+  <script src="graficas.js" defer></script>
   <script src="app.js" defer></script>
 </body>
 </html>

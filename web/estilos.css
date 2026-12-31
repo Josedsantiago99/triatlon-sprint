@@ -117,5 +117,89 @@ section { margin-top: 2.5rem; }
   background: var(--color);
 }
 .sesiones .detalle { grid-column: 2; }
-.sesiones strong, .sesiones .tiempo { text-align: right; }
-.sesiones strong, .sesiones .tiempo { font-variant-numeric: tabular-nums; }
+.sesiones strong, .sesiones .cifra { text-align: right; }
+.sesiones strong, .sesiones .cifra { font-variant-numeric: tabular-nums; }
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.tabla th, .tabla td {
+  padding: 0.5rem 0 0.5rem 0.75rem;
+  border-top: 1px solid var(--linea);
+  font-weight: 400;
+  text-align: right;
+  white-space: nowrap;
+}
+.tabla th:first-child { padding-left: 0; text-align: left; }
+.tabla thead th { border-top: 0; color: var(--texto-suave); font-size: 0.875rem; }
+.tabla .total > * { font-weight: 650; }
+.tabla .con-color th::before {
+  content: "";
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-right: 0.75rem;
+  border-radius: 2px;
+  background: var(--color);
+}
+#esfuerzo-semana { margin-top: 0.5rem; }
+.desplazable { overflow-x: auto; }
+.desplazable .tabla { font-size: 0.8125rem; }
+.desplazable .tabla th, .desplazable .tabla td { padding-left: 0.375rem; }
+.desplazable .tabla th:first-child { padding-left: 0; }
+
+details { margin-top: 1rem; }
+summary { padding: 0.5rem 0; cursor: pointer; }
+
+.leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  font-size: 0.875rem;
+}
+.leyenda li { display: flex; align-items: center; gap: 0.5rem; }
+.leyenda i { width: 0.75rem; height: 0.75rem; border-radius: 2px; background: var(--color); }
+.leyenda .punto { border: 2px solid var(--color); border-radius: 50%; }
+.leyenda .hueco { background: var(--superficie); }
+
+.ritmo-disciplina { margin-top: 1.5rem; }
+.ritmo-disciplina h3 { margin: 0; font-size: 1rem; }
+
+.grafica { position: relative; margin-top: 0.5rem; }
+.grafica svg { display: block; width: 100%; touch-action: pan-y; }
+.grafica svg:focus-visible { outline: 2px solid var(--natacion); outline-offset: 2px; }
+.grafica text { fill: var(--texto-suave); font-size: 12px; font-variant-numeric: tabular-nums; }
+.grafica .valor { fill: var(--texto); font-weight: 650; }
+.grafica .reja { stroke: var(--linea); }
+.grafica .guia { stroke: var(--texto-suave); }
+.grafica .linea { fill: none; stroke: var(--color); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.grafica .marca { fill: var(--color); }
+.grafica .punto { fill: var(--color); stroke: var(--superficie); stroke-width: 2; }
+.grafica .hueco { fill: var(--superficie); stroke: var(--color); }
+.grafica .atenuada { opacity: 0.45; }
+
+.globo {
+  position: absolute;
+  top: 0;
+  z-index: 1;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--linea);
+  border-radius: 0.5rem;
+  background: var(--superficie);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.globo[hidden] { display: none; }
+.globo strong { font-variant-numeric: tabular-nums; }
+.globo i {
+  display: inline-block;
+  width: 0.75rem;
+  height: 3px;
+  margin-right: 0.5rem;
+  vertical-align: middle;
+  background: var(--color);
+}

@@ -79,10 +79,15 @@ function textoTiempo(segundos) {
   return h ? `${h}:${String(m).padStart(2, "0")}:${s}` : `${m}:${s}`;
 }
 
-function textoDistancia(sesion) {
-  return sesion.disciplina === "natacion"
-    ? `${sesion.distancia_m.toLocaleString("es-MX")} m`
-    : `${(sesion.distancia_m / 1000).toLocaleString("es-MX")} km`;
+function textoDistancia({ disciplina, distancia_m }) {
+  return disciplina === "natacion"
+    ? `${distancia_m.toLocaleString("es-MX")} m`
+    : `${(distancia_m / 1000).toLocaleString("es-MX")} km`;
+}
+
+function textoRitmo(disciplina, valor) {
+  if (disciplina === "bici") return `${valor.toFixed(1)} km/h`;
+  return `${textoTiempo(Math.round(valor))} min/${disciplina === "natacion" ? "100 m" : "km"}`;
 }
 
 function fechaCorta(texto) {
@@ -102,13 +107,77 @@ function mostrarSesiones(sesiones) {
     distancia.textContent = textoDistancia(s);
     const detalle = document.createElement("span");
     detalle.className = "detalle suave";
-    detalle.textContent = `${fechaCorta(s.fecha)} · esfuerzo ${s.esfuerzo} de 10`;
+    detalle.textContent = fechaCorta(s.fecha);
     const tiempo = document.createElement("span");
-    tiempo.className = "tiempo suave";
+    tiempo.className = "cifra suave";
     tiempo.textContent = textoTiempo(s.tiempo_s);
-    fila.append(nombre, distancia, detalle, tiempo);
+    const esfuerzo = document.createElement("span");
+    esfuerzo.className = "detalle suave";
+    esfuerzo.textContent = `Esfuerzo ${s.esfuerzo} de 10`;
+    const ritmo = document.createElement("span");
+    ritmo.className = "cifra suave";
+    ritmo.textContent = textoRitmo(s.disciplina, s.ritmo);
+    fila.append(nombre, distancia, detalle, tiempo, esfuerzo, ritmo);
     return fila;
   }));
+}
+
+const DISCIPLINAS = ["natacion", "bici", "carrera"];
+
+function fila(celdas) {
+  const tr = document.createElement("tr");
+  tr.append(...celdas.map((texto, i) => {
+    const celda = document.createElement(i ? "td" : "th");
+    if (!i) celda.scope = "row";
+    celda.textContent = texto;
+    return celda;
+  }));
+  return tr;
+}
+
+function semanaVacia(inicio) {
+  const cero = { sesiones: 0, distancia_m: 0, tiempo_s: 0 };
+  return { inicio, sesiones: 0, tiempo_s: 0, esfuerzo: null, natacion: cero, bici: cero, carrera: cero };
+}
+
+// Los datos llegan hasta la última sesión; aquí se completan hasta la semana actual.
+function completarSemanas(volumen, dia) {
+  const lunesActual = dia - ((new Date(dia * MS_POR_DIA).getUTCDay() + 6) % 7);
+  const semanas = [...volumen];
+  let lunes = semanas.length ? aDia(semanas.at(-1).inicio) + 7 : lunesActual;
+  for (; lunes <= lunesActual; lunes += 7) {
+    semanas.push(semanaVacia(new Date(lunes * MS_POR_DIA).toISOString().slice(0, 10)));
+  }
+  return semanas;
+}
+
+function mostrarEstaSemana(semana) {
+  const filas = DISCIPLINAS.map((d) => {
+    const v = semana[d];
+    const tr = fila([NOMBRES[d], textoDistancia({ disciplina: d, ...v }), textoTiempo(v.tiempo_s), v.sesiones]);
+    tr.style.setProperty("--color", `var(--${d})`);
+    tr.className = "con-color";
+    return tr;
+  });
+  const total = fila(["Total", "", textoTiempo(semana.tiempo_s), semana.sesiones]);
+  total.className = "total";
+  document.getElementById("esta-semana").replaceChildren(...filas, total);
+  document.getElementById("esfuerzo-semana").textContent =
+    semana.sesiones ? `Esfuerzo promedio: ${semana.esfuerzo} de 10` : "Aún no hay sesiones esta semana.";
+}
+
+function mostrarTablas(semanas, sesiones) {
+  document.getElementById("tabla-volumen").replaceChildren(...semanas.toReversed().map((s) => fila([
+    diaYMes(s.inicio),
+    ...DISCIPLINAS.map((d) => textoDistancia({ disciplina: d, ...s[d] })),
+    textoTiempo(s.tiempo_s),
+    s.esfuerzo ?? "–",
+  ])));
+  document.getElementById("tabla-ritmos").replaceChildren(...sesiones.map((s) => fila([
+    diaYMes(s.fecha),
+    NOMBRES[s.disciplina] + (s.tipo_nado ? `, ${NOMBRES[s.tipo_nado]}` : ""),
+    textoRitmo(s.disciplina, s.ritmo),
+  ])));
 }
 
 async function iniciar() {
@@ -121,6 +190,14 @@ async function iniciar() {
     mostrarSemana(datos.semanas, dia);
     mostrarDistancias(datos.evento.distancias);
     mostrarSesiones(datos.sesiones);
+    const semanas = completarSemanas(datos.volumen, dia);
+    mostrarEstaSemana(semanas.at(-1));
+    if (datos.sesiones.length) {
+      document.getElementById("graficas").hidden = false;
+      mostrarTablas(semanas, datos.sesiones);
+      graficarVolumen(document.getElementById("grafica-volumen"), semanas.slice(-26));
+      graficarRitmos(document.getElementById("graficas-ritmo"), datos.sesiones);
+    }
   } catch (error) {
     console.error(error);
     document.getElementById("dias").textContent = "";
