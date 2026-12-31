@@ -4,6 +4,18 @@ Registro de entrenamiento de natación, bici y carrera para un triatlón sprint 
 
 **Página:** https://josedsantiago99.github.io/triatlon-sprint/
 
+## Registrar una sesión
+
+1. En la página, toca **Registrar sesión** (necesitas haber iniciado sesión en GitHub).
+2. Llena el formulario: metros al nadar, kilómetros en bici y carrera.
+3. La automatización guarda la sesión, responde con tu ritmo y cierra el issue.
+
+- **Corregir:** edita el issue y la sesión se actualiza.
+- **Eliminar:** borra el issue.
+- **Combinada (bici y carrera):** envía un formulario por disciplina.
+
+Solo se procesan los issues de `Josedsantiago99`.
+
 ## Flujo de trabajo
 
 `main` es la versión publicada. Los cambios de código entran con un pull request (PR):

@@ -31,12 +31,14 @@ def semanas_del_plan(inicio, evento):
 def construir(raiz=RAIZ, destino=None):
     destino = destino or raiz / "_site"
     evento = json.loads((raiz / "data" / "evento.json").read_text(encoding="utf-8"))
+    sesiones = json.loads((raiz / "data" / "sesiones.json").read_text(encoding="utf-8"))
     datos = {
         "evento": evento,
         "semanas": semanas_del_plan(
             date.fromisoformat(evento["inicio_plan"]),
             date.fromisoformat(evento["fecha"]),
         ),
+        "sesiones": sorted(sesiones, key=lambda s: (s["fecha"], s["id"]), reverse=True),
     }
     if destino.exists():
         shutil.rmtree(destino)

@@ -20,6 +20,7 @@
       <p id="cuenta"><span id="dias" class="dias">&nbsp;</span> <span id="dias-texto" class="dias-texto">Cargando…</span></p>
       <ol id="avance" class="avance" aria-hidden="true"></ol>
       <p id="semana" class="suave"></p>
+      <a class="boton" href="https://github.com/Josedsantiago99/triatlon-sprint/issues/new?template=sesion.yml">Registrar sesión</a>
     </section>
 
     <section aria-labelledby="titulo-distancias">
@@ -28,8 +29,9 @@
     </section>
 
     <section aria-labelledby="titulo-sesiones">
-      <h2 id="titulo-sesiones">Sesiones</h2>
-      <p>Todavía no hay sesiones registradas.</p>
+      <h2 id="titulo-sesiones">Sesiones recientes</h2>
+      <ul id="sesiones" class="sesiones"></ul>
+      <p id="sin-sesiones" hidden>Todavía no hay sesiones. Registra la primera cuando termines de entrenar.</p>
     </section>
   </main>
   <script src="app.js" defer></script>

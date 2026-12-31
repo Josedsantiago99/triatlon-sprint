@@ -1,0 +1,71 @@
+name: Registrar sesión
+description: Guarda un entrenamiento de natación, bici o carrera
+title: "Sesión"
+body:
+  - type: markdown
+    attributes:
+      value: Este registro es público. No agregues ubicaciones ni datos de salud.
+  - type: dropdown
+    id: disciplina
+    attributes:
+      label: Disciplina
+      options:
+        - Natación
+        - Bici
+        - Carrera
+    validations:
+      required: true
+  - type: dropdown
+    id: tipo-de-nado
+    attributes:
+      label: Tipo de nado
+      description: Solo para natación. En bici y carrera deja "No aplica".
+      options:
+        - No aplica
+        - Alberca
+        - Aguas abiertas
+      default: 0
+    validations:
+      required: true
+  - type: input
+    id: fecha
+    attributes:
+      label: Fecha
+      description: Día/mes/año. Déjala vacía si fue hoy.
+      placeholder: "04/01/2027"
+    validations:
+      required: false
+  - type: input
+    id: distancia
+    attributes:
+      label: Distancia
+      description: En metros si nadaste, en kilómetros si fue bici o carrera.
+      placeholder: "1200 al nadar, 5.2 al correr"
+    validations:
+      required: true
+  - type: input
+    id: tiempo
+    attributes:
+      label: Tiempo
+      description: minutos:segundos u horas:minutos:segundos.
+      placeholder: "32:15 o 1:05:30"
+    validations:
+      required: true
+  - type: dropdown
+    id: esfuerzo
+    attributes:
+      label: Esfuerzo
+      description: Qué tan dura se sintió la sesión completa.
+      options:
+        - 1 (muy suave)
+        - "2"
+        - 3 (suave)
+        - "4"
+        - 5 (moderado)
+        - "6"
+        - 7 (duro)
+        - "8"
+        - 9 (muy duro)
+        - 10 (máximo)
+    validations:
+      required: true

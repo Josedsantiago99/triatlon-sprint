@@ -1,0 +1,67 @@
+name: Registrar sesión
+
+on:
+  issues:
+    types: [opened, edited, deleted]
+
+permissions: {}
+
+# Por issue: si lo editas varias veces seguidas, gana la última edición.
+concurrency:
+  group: registrar-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  registrar:
+    if: >-
+      github.event.issue.user.login == 'Josedsantiago99' &&
+      github.event.sender.login == 'Josedsantiago99'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+    outputs:
+      resultado: ${{ steps.guardar.outputs.resultado }}
+    env:
+      NUMERO: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - id: guardar
+        name: Validar y guardar
+        run: |
+          export COMENTARIO="$RUNNER_TEMP/comentario.md"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Si otra sesión se guardó al mismo tiempo, se parte de lo más reciente.
+          for intento in 1 2 3 4 5; do
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            python3 scripts/registrar.py
+            if git diff --quiet; then exit 0; fi
+            git commit -q -m "Actualiza la sesión #$NUMERO" data/sesiones.json
+            if git push -q origin HEAD:main; then exit 0; fi
+            sleep "$intento"
+          done
+          echo "No se pudo guardar después de 5 intentos" >&2
+          exit 1
+      - name: Responder en el issue
+        if: contains(fromJSON('["guardada", "invalida"]'), steps.guardar.outputs.resultado)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh issue comment "$NUMERO" --body-file "$RUNNER_TEMP/comentario.md"
+      - name: Cerrar el issue
+        if: contains(fromJSON('["guardada", "sin_cambios"]'), steps.guardar.outputs.resultado)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh issue close "$NUMERO"
+
+  publicar:
+    needs: registrar
+    if: contains(fromJSON('["guardada", "eliminada"]'), needs.registrar.outputs.resultado)
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/publicar.yml
