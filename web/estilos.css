@@ -86,3 +86,36 @@ section { margin-top: 2.5rem; }
   margin-left: auto;
   font-size: 1.25rem;
 }
+
+.boton {
+  display: block;
+  margin-top: 1.5rem;
+  padding: 0.875rem 1.5rem;
+  border-radius: 0.5rem;
+  background: var(--texto);
+  color: var(--superficie);
+  font-weight: 650;
+  text-align: center;
+  text-decoration: none;
+}
+.boton:focus-visible { outline: 3px solid var(--natacion); outline-offset: 3px; }
+@media (min-width: 40rem) { .boton { display: inline-block; } }
+
+.sesiones li {
+  display: grid;
+  grid-template-columns: 0.75rem 1fr auto;
+  align-items: center;
+  column-gap: 0.75rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--linea);
+}
+.sesiones li::before {
+  content: "";
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 2px;
+  background: var(--color);
+}
+.sesiones .detalle { grid-column: 2; }
+.sesiones strong, .sesiones .tiempo { text-align: right; }
+.sesiones strong, .sesiones .tiempo { font-variant-numeric: tabular-nums; }

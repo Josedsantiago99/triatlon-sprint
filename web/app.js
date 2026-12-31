@@ -64,6 +64,53 @@ function mostrarDistancias(distancias) {
   }));
 }
 
+const NOMBRES = {
+  natacion: "Natación",
+  bici: "Bici",
+  carrera: "Carrera",
+  alberca: "alberca",
+  aguas_abiertas: "aguas abiertas",
+};
+
+function textoTiempo(segundos) {
+  const h = Math.floor(segundos / 3600);
+  const m = Math.floor((segundos % 3600) / 60);
+  const s = String(segundos % 60).padStart(2, "0");
+  return h ? `${h}:${String(m).padStart(2, "0")}:${s}` : `${m}:${s}`;
+}
+
+function textoDistancia(sesion) {
+  return sesion.disciplina === "natacion"
+    ? `${sesion.distancia_m.toLocaleString("es-MX")} m`
+    : `${(sesion.distancia_m / 1000).toLocaleString("es-MX")} km`;
+}
+
+function fechaCorta(texto) {
+  return new Intl.DateTimeFormat("es-MX", {
+    weekday: "short", day: "numeric", month: "short", timeZone: "UTC",
+  }).format(new Date(texto + "T00:00:00Z"));
+}
+
+function mostrarSesiones(sesiones) {
+  document.getElementById("sin-sesiones").hidden = sesiones.length > 0;
+  document.getElementById("sesiones").replaceChildren(...sesiones.slice(0, 10).map((s) => {
+    const fila = document.createElement("li");
+    fila.style.setProperty("--color", `var(--${s.disciplina})`);
+    const nombre = document.createElement("span");
+    nombre.textContent = NOMBRES[s.disciplina] + (s.tipo_nado ? `, ${NOMBRES[s.tipo_nado]}` : "");
+    const distancia = document.createElement("strong");
+    distancia.textContent = textoDistancia(s);
+    const detalle = document.createElement("span");
+    detalle.className = "detalle suave";
+    detalle.textContent = `${fechaCorta(s.fecha)} · esfuerzo ${s.esfuerzo} de 10`;
+    const tiempo = document.createElement("span");
+    tiempo.className = "tiempo suave";
+    tiempo.textContent = textoTiempo(s.tiempo_s);
+    fila.append(nombre, distancia, detalle, tiempo);
+    return fila;
+  }));
+}
+
 async function iniciar() {
   try {
     const respuesta = await fetch("datos.json", { cache: "no-cache" });
@@ -73,6 +120,7 @@ async function iniciar() {
     mostrarCuenta(datos.evento, dia);
     mostrarSemana(datos.semanas, dia);
     mostrarDistancias(datos.evento.distancias);
+    mostrarSesiones(datos.sesiones);
   } catch (error) {
     console.error(error);
     document.getElementById("dias").textContent = "";
