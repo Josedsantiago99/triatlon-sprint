@@ -30,6 +30,8 @@
         <tbody id="esta-semana"></tbody>
       </table>
       <p id="esfuerzo-semana" class="suave"></p>
+      <h3 id="titulo-sesiones-plan" hidden></h3>
+      <ol id="sesiones-plan" class="sesiones-plan"></ol>
     </section>
 
     <div id="graficas" hidden>
@@ -68,15 +70,22 @@
       </section>
     </div>
 
-    <section aria-labelledby="titulo-distancias">
-      <h2 id="titulo-distancias">El evento</h2>
-      <ul id="distancias" class="distancias"></ul>
-    </section>
-
     <section aria-labelledby="titulo-sesiones">
       <h2 id="titulo-sesiones">Sesiones recientes</h2>
       <ul id="sesiones" class="sesiones"></ul>
       <p id="sin-sesiones" hidden>Todavía no hay sesiones. Registra la primera cuando termines de entrenar.</p>
+    </section>
+
+    <section aria-labelledby="titulo-plan">
+      <h2 id="titulo-plan">Plan de 26 semanas</h2>
+      <p class="suave">Las semanas de descarga bajan cerca de 30 % para que te recuperes. Si no alcanzas una meta de nado, repite la semana.</p>
+      <div id="plan"></div>
+      <p class="suave nota">Es una guía general. Ante dolor o una condición médica, consulta a un profesional.</p>
+    </section>
+
+    <section aria-labelledby="titulo-distancias">
+      <h2 id="titulo-distancias">El evento</h2>
+      <ul id="distancias" class="distancias"></ul>
     </section>
   </main>
   <script src="graficas.js" defer></script>

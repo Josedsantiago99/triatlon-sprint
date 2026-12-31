@@ -16,6 +16,10 @@ Registro de entrenamiento de natación, bici y carrera para un triatlón sprint 
 
 Solo se procesan los issues de `Josedsantiago99`.
 
+## Ajustar el plan
+
+Las 26 semanas están en `data/plan.json`. Las distancias van en metros. Cambia las sesiones en una rama y abre un PR: las pruebas avisan si se pierde la progresión o una semana de descarga.
+
 ## Flujo de trabajo
 
 `main` es la versión publicada. Los cambios de código entran con un pull request (PR):

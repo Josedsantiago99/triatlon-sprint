@@ -1,0 +1,340 @@
+[
+  {
+    "numero": 1,
+    "fase": "Técnica de nado",
+    "descarga": false,
+    "continuo_m": 50,
+    "sesiones": [
+      {"tipo": "natacion", "tipo_nado": "alberca", "distancia_m": 400, "titulo": "Nado: técnica", "detalle": "16 × 25 m con 30 s de descanso. Exhala dentro del agua y mantén el cuerpo largo."},
+      {"tipo": "carrera", "distancia_m": 3500, "titulo": "Carrera", "detalle": "3.5 km a ritmo cómodo, en el que puedas platicar."},
+      {"tipo": "natacion", "tipo_nado": "alberca", "distancia_m": 400, "titulo": "Nado: repeticiones", "detalle": "8 × 50 m con 30-45 s de descanso, al mismo ritmo de principio a fin."},
+      {"tipo": "bici", "distancia_m": 15000, "titulo": "Bici", "detalle": "15 km a ritmo cómodo, en el que puedas platicar."},
+      {"tipo": "natacion", "tipo_nado": "alberca", "distancia_m": 400, "titulo": "Nado: continuo", "detalle": "50 m sin parar, muy suave. Descansa 2 min y haz 7 × 50 m con 30 s de descanso."}
+    ]
+  },
+  {
+    "numero": 2,
+    "fase": "Técnica de nado",
+    "descarga": false,
+    "continuo_m": 75,
+    "sesiones": [
+      {"tipo": "natacion", "tipo_nado": "alberca", "distancia_m": 450, "titulo": "Nado: técnica", "detalle": "18 × 25 m con 30 s de descanso. Exhala dentro del agua y mantén el cuerpo largo."},
+      {"tipo": "carrera", "distancia_m": 4000, "titulo": "Carrera", "detalle": "4 km a ritmo cómodo, en el que puedas platicar."},
+      {"tipo": "natacion", "tipo_nado": "alberca", "distancia_m": 450, "titulo": "Nado: repeticiones", "detalle": "9 × 50 m con 30-45 s de descanso, al mismo ritmo de principio a fin."},
+      {"tipo": "bici", "distancia_m": 17000, "titulo": "Bici", "detalle": "17 km a ritmo cómodo, en el que puedas platicar."},
+      {"tipo": "natacion", "tipo_nado": "alberca", "distancia_m": 450, "titulo": "Nado: continuo", "detalle": "75 m sin parar, muy suave. Descansa 2 min y haz 15 × 25 m con 30 s de descanso."}
+    ]
+  },
+  {
+    "numero": 3,
+    "fase": "Técnica de nado",
+    "descarga": false,
+    "continuo_m": 100,
+    "sesiones": [
+      {"tipo": "natacion", "tipo_nado": "alberca", "distancia_m": 500, "titulo": "Nado: técnica", "detalle": "20 × 25 m con 30 s de descanso. Exhala dentro del agua y mantén el cuerpo largo."},
+      {"tipo": "carrera", "distancia_m": 4500, "titulo": "Carrera", "detalle": "4.5 km a ritmo cómodo, en el que puedas platicar."},
+      {"tipo": "natacion", "tipo_nado": "alberca", "distancia_m": 500, "titulo": "Nado: repeticiones", "detalle": "10 × 50 m con 30-45 s de descanso, al mismo ritmo de principio a fin."},
+      {"tipo": "bici", "distancia_m": 20000, "titulo": "Bici", "detalle": "20 km a ritmo cómodo, en el que puedas platicar."},
+      {"tipo": "natacion", "tipo_nado": "alberca", "distancia_m": 500, "titulo": "Nado: continuo", "detalle": "100 m sin parar, muy suave. Descansa 2 min y haz 8 × 50 m con 30 s de descanso."}
+    ]
+  },
+  {
+    "numero": 4,
+    "fase": "Técnica de nado",
+    "descarga": true,
+    "continuo_m": 50,
+    "sesiones": [
+      {"tipo": "natacion", "tipo_nado": "alberca", "distancia_m": 350, "titulo": "Nado: técnica", "detalle": "14 × 25 m con 30 s de descanso. Exhala dentro del agua y mantén el cuerpo largo."},
+      {"tipo": "carrera", "distancia_m": 3000, "titulo": "Carrera", "detalle": "3 km a ritmo cómodo, en el que puedas platicar."},
+      {"tipo": "natacion", "tipo_nado": "alberca", "distancia_m": 350, "titulo": "Nado: repeticiones", "detalle": "7 × 50 m con 30-45 s de descanso, al mismo ritmo de principio a fin."},
+      {"tipo": "bici", "distancia_m": 14000, "titulo": "Bici", "detalle": "Todo suave. 14 km a ritmo cómodo, en el que puedas platicar."},
+      {"tipo": "natacion", "tipo_nado": "alberca", "distancia_m": 350, "titulo": "Nado: continuo", "detalle": "50 m sin parar, muy suave. Descansa 2 min y haz 6 × 50 m con 30 s de descanso."}
+    ]
+  },
+  {
+    "numero": 5,
+    "fase": "Técnica de nado",
+    "descarga": false,
+    "continuo_m": 125,
+    "sesiones": [
+      {"tipo": "natacion", "tipo_nado": "alberca", "distancia_m": 550, "titulo": "Nado: técnica", "detalle": "22 × 25 m con 30 s de descanso. Exhala dentro del agua y mantén el cuerpo largo."},
+      {"tipo": "carrera", "distancia_m": 4500, "titulo": "Carrera", "detalle": "4.5 km a ritmo cómodo, en el que puedas platicar."},
+      {"tipo": "natacion", "tipo_nado": "alberca", "distancia_m": 550, "titulo": "Nado: repeticiones", "detalle": "11 × 50 m con 30-45 s de descanso, al mismo ritmo de principio a fin."},
+      {"tipo": "bici", "distancia_m": 20000, "titulo": "Bici", "detalle": "20 km a ritmo cómodo, en el que puedas platicar."},
+      {"tipo": "natacion", "tipo_nado": "alberca", "distancia_m": 550, "titulo": "Nado: continuo", "detalle": "125 m sin parar, muy suave. Descansa 2 min y haz 17 × 25 m con 30 s de descanso."}
+    ]
+  },
+  {
+    "numero": 6,
+    "fase": "Técnica de nado",
+    "descarga": false,
+    "continuo_m": 150,
+    "sesiones": [
+      {"tipo": "natacion", "tipo_nado": "alberca", "distancia_m": 600, "titulo": "Nado: técnica", "detalle": "24 × 25 m con 30 s de descanso. Exhala dentro del agua y mantén el cuerpo largo."},
+      {"tipo": "carrera", "distancia_m": 5000, "titulo": "Carrera", "detalle": "5 km a ritmo cómodo, en el que puedas platicar."},
+      {"tipo": "natacion", "tipo_nado": "alberca", "distancia_m": 600, "titulo": "Nado: repeticiones", "detalle": "12 × 50 m con 30-45 s de descanso, al mismo ritmo de principio a fin."},
+      {"tipo": "bici", "distancia_m": 22000, "titulo": "Bici", "detalle": "22 km a ritmo cómodo, en el que puedas platicar."},
+      {"tipo": "natacion", "tipo_nado": "alberca", "distancia_m": 600, "titulo": "Nado: continuo", "detalle": "150 m sin parar, muy suave. Descansa 2 min y haz 9 × 50 m con 30 s de descanso."}
+    ]
+  },
+  {
+    "numero": 7,
+    "fase": "Técnica de nado",
+    "descarga": false,
+    "continuo_m": 200,
+    "sesiones": [
+      {"tipo": "natacion", "tipo_nado": "alberca", "distancia_m": 700, "titulo": "Nado: técnica", "detalle": "28 × 25 m con 30 s de descanso. Exhala dentro del agua y mantén el cuerpo largo."},
+      {"tipo": "carrera", "distancia_m": 5500, "titulo": "Carrera", "detalle": "5.5 km a ritmo cómodo, en el que puedas platicar."},
+      {"tipo": "natacion", "tipo_nado": "alberca", "distancia_m": 650, "titulo": "Nado: repeticiones", "detalle": "13 × 50 m con 30-45 s de descanso, al mismo ritmo de principio a fin."},
+      {"tipo": "bici", "distancia_m": 24000, "titulo": "Bici", "detalle": "24 km a ritmo cómodo, en el que puedas platicar."},
+      {"tipo": "natacion", "tipo_nado": "alberca", "distancia_m": 650, "titulo": "Nado: continuo", "detalle": "200 m sin parar, muy suave. Descansa 2 min y haz 9 × 50 m con 30 s de descanso."}
+    ]
+  },
+  {
+    "numero": 8,
+    "fase": "Técnica de nado",
+    "descarga": true,
+    "continuo_m": 100,
+    "sesiones": [
+      {"tipo": "natacion", "tipo_nado": "alberca", "distancia_m": 450, "titulo": "Nado: técnica", "detalle": "18 × 25 m con 30 s de descanso. Exhala dentro del agua y mantén el cuerpo largo."},
+      {"tipo": "carrera", "distancia_m": 4000, "titulo": "Carrera", "detalle": "4 km a ritmo cómodo, en el que puedas platicar."},
+      {"tipo": "natacion", "tipo_nado": "alberca", "distancia_m": 450, "titulo": "Nado: repeticiones", "detalle": "9 × 50 m con 30-45 s de descanso, al mismo ritmo de principio a fin."},
+      {"tipo": "bici", "distancia_m": 17000, "titulo": "Bici", "detalle": "Todo suave. 17 km a ritmo cómodo, en el que puedas platicar."},
+      {"tipo": "natacion", "tipo_nado": "alberca", "distancia_m": 500, "titulo": "Nado: continuo", "detalle": "100 m sin parar, muy suave. Descansa 2 min y haz 8 × 50 m con 30 s de descanso."}
+    ]
+  },
+  {
+    "numero": 9,
+    "fase": "Base y orientación",
+    "descarga": false,
+    "continuo_m": 250,
+    "sesiones": [
+      {"tipo": "natacion", "tipo_nado": "alberca", "distancia_m": 800, "titulo": "Nado: orientación", "detalle": "8 × 25 m levantando solo los ojos al frente una vez por largo, girando a respirar sin frenar la patada. Después, 12 × 50 m con 30 s de descanso."},
+      {"tipo": "carrera", "distancia_m": 4500, "titulo": "Carrera", "detalle": "4.5 km a ritmo cómodo, en el que puedas platicar."},
+      {"tipo": "bici", "distancia_m": 16000, "titulo": "Bici", "detalle": "16 km a ritmo cómodo, en el que puedas platicar."},
+      {"tipo": "natacion", "tipo_nado": "alberca", "distancia_m": 800, "titulo": "Nado: continuo", "detalle": "250 m sin parar, suave. Descansa 2 min y haz 11 × 50 m con 20-30 s de descanso."},
+      {"tipo": "combinada", "bici_m": 10000, "carrera_m": 1500, "titulo": "Combinada: bici y carrera", "detalle": "10 km de bici y, sin descansar, 1.5 km de carrera. Empieza a correr despacio."}
+    ]
+  },
+  {
+    "numero": 10,
+    "fase": "Base y orientación",
+    "descarga": false,
+    "continuo_m": 300,
+    "sesiones": [
+      {"tipo": "natacion", "tipo_nado": "alberca", "distancia_m": 900, "titulo": "Nado: orientación", "detalle": "8 × 25 m levantando solo los ojos al frente una vez por largo, girando a respirar sin frenar la patada. Después, 14 × 50 m con 30 s de descanso."},
+      {"tipo": "carrera", "distancia_m": 5000, "titulo": "Carrera", "detalle": "5 km a ritmo cómodo, en el que puedas platicar."},
+      {"tipo": "bici", "distancia_m": 18000, "titulo": "Bici", "detalle": "18 km a ritmo cómodo, en el que puedas platicar."},
+      {"tipo": "natacion", "tipo_nado": "alberca", "distancia_m": 850, "titulo": "Nado: continuo", "detalle": "300 m sin parar, suave. Descansa 2 min y haz 11 × 50 m con 20-30 s de descanso."},
+      {"tipo": "combinada", "bici_m": 10000, "carrera_m": 2000, "titulo": "Combinada: bici y carrera", "detalle": "10 km de bici y, sin descansar, 2 km de carrera. Empieza a correr despacio."}
+    ]
+  },
+  {
+    "numero": 11,
+    "fase": "Base y orientación",
+    "descarga": false,
+    "continuo_m": 350,
+    "sesiones": [
+      {"tipo": "natacion", "tipo_nado": "alberca", "distancia_m": 950, "titulo": "Nado: orientación", "detalle": "8 × 25 m levantando solo los ojos al frente una vez por largo, girando a respirar sin frenar la patada. Después, 15 × 50 m con 30 s de descanso."},
+      {"tipo": "carrera", "distancia_m": 5000, "titulo": "Carrera", "detalle": "5 km a ritmo cómodo, en el que puedas platicar."},
+      {"tipo": "bici", "distancia_m": 20000, "titulo": "Bici", "detalle": "20 km a ritmo cómodo, en el que puedas platicar."},
+      {"tipo": "natacion", "tipo_nado": "alberca", "distancia_m": 950, "titulo": "Nado: continuo", "detalle": "350 m sin parar, suave. Descansa 2 min y haz 6 × 100 m con 20-30 s de descanso."},
+      {"tipo": "combinada", "bici_m": 12000, "carrera_m": 2000, "titulo": "Combinada: bici y carrera", "detalle": "12 km de bici y, sin descansar, 2 km de carrera. Empieza a correr despacio."}
+    ]
+  },
+  {
+    "numero": 12,
+    "fase": "Base y orientación",
+    "descarga": true,
+    "continuo_m": 200,
+    "sesiones": [
+      {"tipo": "natacion", "tipo_nado": "alberca", "distancia_m": 650, "titulo": "Nado: orientación", "detalle": "8 × 25 m levantando solo los ojos al frente una vez por largo, girando a respirar sin frenar la patada. Después, 9 × 50 m con 30 s de descanso."},
+      {"tipo": "carrera", "distancia_m": 3500, "titulo": "Carrera", "detalle": "3.5 km a ritmo cómodo, en el que puedas platicar."},
+      {"tipo": "bici", "distancia_m": 14000, "titulo": "Bici", "detalle": "Todo suave. 14 km a ritmo cómodo, en el que puedas platicar."},
+      {"tipo": "natacion", "tipo_nado": "alberca", "distancia_m": 650, "titulo": "Nado: continuo", "detalle": "200 m sin parar, suave. Descansa 2 min y haz 9 × 50 m con 20-30 s de descanso."},
+      {"tipo": "combinada", "bici_m": 8000, "carrera_m": 1500, "titulo": "Combinada: bici y carrera", "detalle": "8 km de bici y, sin descansar, 1.5 km de carrera. Empieza a correr despacio."}
+    ]
+  },
+  {
+    "numero": 13,
+    "fase": "Base y orientación",
+    "descarga": false,
+    "continuo_m": 400,
+    "sesiones": [
+      {"tipo": "natacion", "tipo_nado": "alberca", "distancia_m": 1000, "titulo": "Nado: orientación", "detalle": "10 × 100 m con 20-30 s de descanso, levantando la vista cada 6-10 brazadas."},
+      {"tipo": "carrera", "distancia_m": 5500, "titulo": "Carrera", "detalle": "5.5 km con 4 bloques de 3 min a ritmo de competencia y 2 min suaves entre ellos."},
+      {"tipo": "bici", "distancia_m": 20000, "titulo": "Bici", "detalle": "20 km con 3 bloques de 6 min a ritmo de competencia y 3 min suaves entre ellos."},
+      {"tipo": "natacion", "tipo_nado": "alberca", "distancia_m": 1000, "titulo": "Nado: continuo", "detalle": "400 m sin parar, suave. Descansa 2 min y haz 6 × 100 m con 20-30 s de descanso."},
+      {"tipo": "combinada", "bici_m": 12000, "carrera_m": 2000, "titulo": "Combinada: bici y carrera", "detalle": "12 km de bici y, sin descansar, 2 km de carrera. Empieza a correr despacio."}
+    ]
+  },
+  {
+    "numero": 14,
+    "fase": "Base y orientación",
+    "descarga": false,
+    "continuo_m": 450,
+    "sesiones": [
+      {"tipo": "natacion", "tipo_nado": "alberca", "distancia_m": 1100, "titulo": "Nado: orientación", "detalle": "11 × 100 m con 20-30 s de descanso, levantando la vista cada 6-10 brazadas."},
+      {"tipo": "carrera", "distancia_m": 5500, "titulo": "Carrera", "detalle": "5.5 km con 4 bloques de 3 min a ritmo de competencia y 2 min suaves entre ellos."},
+      {"tipo": "bici", "distancia_m": 22000, "titulo": "Bici", "detalle": "22 km con 3 bloques de 6 min a ritmo de competencia y 3 min suaves entre ellos."},
+      {"tipo": "natacion", "tipo_nado": "alberca", "distancia_m": 1050, "titulo": "Nado: continuo", "detalle": "450 m sin parar, suave. Descansa 2 min y haz 6 × 100 m con 20-30 s de descanso."},
+      {"tipo": "combinada", "bici_m": 14000, "carrera_m": 2500, "titulo": "Combinada: bici y carrera", "detalle": "14 km de bici y, sin descansar, 2.5 km de carrera. Empieza a correr despacio."}
+    ]
+  },
+  {
+    "numero": 15,
+    "fase": "Base y orientación",
+    "descarga": false,
+    "continuo_m": 500,
+    "sesiones": [
+      {"tipo": "natacion", "tipo_nado": "alberca", "distancia_m": 1150, "titulo": "Nado: orientación", "detalle": "150 m suaves. 10 × 100 m con 20-30 s de descanso, levantando la vista cada 6-10 brazadas."},
+      {"tipo": "carrera", "distancia_m": 6000, "titulo": "Carrera", "detalle": "6 km con 4 bloques de 3 min a ritmo de competencia y 2 min suaves entre ellos."},
+      {"tipo": "bici", "distancia_m": 24000, "titulo": "Bici", "detalle": "24 km con 3 bloques de 6 min a ritmo de competencia y 3 min suaves entre ellos."},
+      {"tipo": "natacion", "tipo_nado": "alberca", "distancia_m": 1150, "titulo": "Nado: continuo", "detalle": "500 m sin parar, suave. Descansa 2 min y haz 13 × 50 m con 20-30 s de descanso."},
+      {"tipo": "combinada", "bici_m": 15000, "carrera_m": 2500, "titulo": "Combinada: bici y carrera", "detalle": "15 km de bici y, sin descansar, 2.5 km de carrera. Empieza a correr despacio."}
+    ]
+  },
+  {
+    "numero": 16,
+    "fase": "Base y orientación",
+    "descarga": true,
+    "continuo_m": 300,
+    "sesiones": [
+      {"tipo": "natacion", "tipo_nado": "alberca", "distancia_m": 800, "titulo": "Nado: orientación", "detalle": "8 × 100 m con 20-30 s de descanso, levantando la vista cada 6-10 brazadas."},
+      {"tipo": "carrera", "distancia_m": 4000, "titulo": "Carrera", "detalle": "4 km a ritmo cómodo, en el que puedas platicar."},
+      {"tipo": "bici", "distancia_m": 17000, "titulo": "Bici", "detalle": "Todo suave. 17 km a ritmo cómodo, en el que puedas platicar."},
+      {"tipo": "natacion", "tipo_nado": "alberca", "distancia_m": 800, "titulo": "Nado: continuo", "detalle": "300 m sin parar, suave. Descansa 2 min y haz 5 × 100 m con 20-30 s de descanso."},
+      {"tipo": "combinada", "bici_m": 10000, "carrera_m": 2000, "titulo": "Combinada: bici y carrera", "detalle": "10 km de bici y, sin descansar, 2 km de carrera. Empieza a correr despacio."}
+    ]
+  },
+  {
+    "numero": 17,
+    "fase": "Específica y lago",
+    "descarga": false,
+    "continuo_m": 550,
+    "sesiones": [
+      {"tipo": "natacion", "tipo_nado": "alberca", "distancia_m": 1200, "titulo": "Nado: orientación", "detalle": "6 × 200 m con 20-30 s de descanso, levantando la vista cada 6-10 brazadas."},
+      {"tipo": "carrera", "distancia_m": 6000, "titulo": "Carrera", "detalle": "6 km con 4 bloques de 3 min a ritmo de competencia y 2 min suaves entre ellos."},
+      {"tipo": "bici", "distancia_m": 24000, "titulo": "Bici", "detalle": "24 km con 3 bloques de 6 min a ritmo de competencia y 3 min suaves entre ellos."},
+      {"tipo": "natacion", "tipo_nado": "alberca", "distancia_m": 1200, "titulo": "Nado: continuo", "detalle": "550 m sin parar, suave. Descansa 2 min y haz 13 × 50 m con 20-30 s de descanso."},
+      {"tipo": "combinada", "bici_m": 15000, "carrera_m": 2500, "titulo": "Combinada: bici y carrera", "detalle": "15 km de bici y, sin descansar, 2.5 km de carrera. Empieza a correr despacio."}
+    ]
+  },
+  {
+    "numero": 18,
+    "fase": "Específica y lago",
+    "descarga": false,
+    "continuo_m": 600,
+    "sesiones": [
+      {"tipo": "natacion", "tipo_nado": "alberca", "distancia_m": 1250, "titulo": "Nado: orientación", "detalle": "50 m suaves. 6 × 200 m con 20-30 s de descanso, levantando la vista cada 6-10 brazadas."},
+      {"tipo": "carrera", "distancia_m": 6000, "titulo": "Carrera", "detalle": "6 km con 4 bloques de 3 min a ritmo de competencia y 2 min suaves entre ellos."},
+      {"tipo": "bici", "distancia_m": 25000, "titulo": "Bici", "detalle": "25 km con 3 bloques de 6 min a ritmo de competencia y 3 min suaves entre ellos."},
+      {"tipo": "natacion", "tipo_nado": "alberca", "distancia_m": 1250, "titulo": "Nado: continuo", "detalle": "600 m sin parar, suave. Descansa 2 min y haz 13 × 50 m con 20-30 s de descanso."},
+      {"tipo": "combinada", "bici_m": 16000, "carrera_m": 3000, "titulo": "Combinada: bici y carrera", "detalle": "16 km de bici y, sin descansar, 3 km de carrera. Empieza a correr despacio."}
+    ]
+  },
+  {
+    "numero": 19,
+    "fase": "Específica y lago",
+    "descarga": false,
+    "continuo_m": 700,
+    "sesiones": [
+      {"tipo": "natacion", "tipo_nado": "alberca", "distancia_m": 1500, "titulo": "Nado: continuo", "detalle": "700 m sin parar, suave. Descansa 2 min y haz 8 × 100 m con 20 s de descanso."},
+      {"tipo": "carrera", "distancia_m": 6500, "titulo": "Carrera", "detalle": "6.5 km con 4 bloques de 3 min a ritmo de competencia y 2 min suaves entre ellos."},
+      {"tipo": "bici", "distancia_m": 26000, "titulo": "Bici", "detalle": "26 km con 3 bloques de 6 min a ritmo de competencia y 3 min suaves entre ellos."},
+      {"tipo": "natacion", "tipo_nado": "aguas_abiertas", "distancia_m": 1100, "titulo": "Primer nado en aguas abiertas", "detalle": "11 × 100 m junto a la orilla, donde puedas ponerte de pie. Descansa lo que necesites y levanta la vista cada 6-10 brazadas."},
+      {"tipo": "combinada", "bici_m": 18000, "carrera_m": 3000, "titulo": "Combinada: bici y carrera", "detalle": "18 km de bici y, sin descansar, 3 km de carrera. Empieza a correr despacio."}
+    ]
+  },
+  {
+    "numero": 20,
+    "fase": "Específica y lago",
+    "descarga": true,
+    "continuo_m": 400,
+    "sesiones": [
+      {"tipo": "natacion", "tipo_nado": "alberca", "distancia_m": 1000, "titulo": "Nado: continuo", "detalle": "400 m sin parar, suave. Descansa 2 min y haz 6 × 100 m con 20 s de descanso."},
+      {"tipo": "carrera", "distancia_m": 4500, "titulo": "Carrera", "detalle": "4.5 km a ritmo cómodo, en el que puedas platicar."},
+      {"tipo": "bici", "distancia_m": 18000, "titulo": "Bici", "detalle": "Todo suave. 18 km a ritmo cómodo, en el que puedas platicar."},
+      {"tipo": "natacion", "tipo_nado": "aguas_abiertas", "distancia_m": 800, "titulo": "Aguas abiertas: confianza", "detalle": "8 × 100 m junto a la orilla, suaves. Practica entrar al agua con calma y encontrar tu ritmo."},
+      {"tipo": "combinada", "bici_m": 12000, "carrera_m": 2000, "titulo": "Combinada: bici y carrera", "detalle": "12 km de bici y, sin descansar, 2 km de carrera. Empieza a correr despacio."}
+    ]
+  },
+  {
+    "numero": 21,
+    "fase": "Específica y lago",
+    "descarga": false,
+    "continuo_m": 750,
+    "sesiones": [
+      {"tipo": "natacion", "tipo_nado": "alberca", "distancia_m": 1400, "titulo": "Nado: ritmo", "detalle": "14 × 100 m con 20 s de descanso, levantando la vista en los pares."},
+      {"tipo": "carrera", "distancia_m": 6500, "titulo": "Carrera", "detalle": "6.5 km con 4 bloques de 3 min a ritmo de competencia y 2 min suaves entre ellos."},
+      {"tipo": "bici", "distancia_m": 25000, "titulo": "Bici", "detalle": "25 km con 3 bloques de 6 min a ritmo de competencia y 3 min suaves entre ellos."},
+      {"tipo": "natacion", "tipo_nado": "aguas_abiertas", "distancia_m": 1200, "titulo": "Aguas abiertas: línea recta", "detalle": "750 m sin parar hacia puntos fijos que elijas antes de entrar. Descansa y haz 450 m rodeando boyas o referencias."},
+      {"tipo": "combinada", "bici_m": 18000, "carrera_m": 3500, "titulo": "Combinada: bici y carrera", "detalle": "18 km de bici y, sin descansar, 3.5 km de carrera. Empieza a correr despacio."}
+    ]
+  },
+  {
+    "numero": 22,
+    "fase": "Específica y lago",
+    "descarga": false,
+    "continuo_m": 800,
+    "sesiones": [
+      {"tipo": "natacion", "tipo_nado": "alberca", "distancia_m": 1400, "titulo": "Nado: ritmo", "detalle": "7 × 200 m con 30 s de descanso, a ritmo parejo."},
+      {"tipo": "carrera", "distancia_m": 7000, "titulo": "Carrera", "detalle": "7 km con 4 bloques de 3 min a ritmo de competencia y 2 min suaves entre ellos."},
+      {"tipo": "bici", "distancia_m": 26000, "titulo": "Bici", "detalle": "26 km con 3 bloques de 6 min a ritmo de competencia y 3 min suaves entre ellos."},
+      {"tipo": "natacion", "tipo_nado": "aguas_abiertas", "distancia_m": 1300, "titulo": "Aguas abiertas: continuo", "detalle": "800 m sin parar, levantando la vista cada 6-10 brazadas. Descansa y haz 500 m suaves con giros en boyas o referencias."},
+      {"tipo": "combinada", "bici_m": 20000, "carrera_m": 3500, "titulo": "Combinada: bici y carrera", "detalle": "20 km de bici y, sin descansar, 3.5 km de carrera. Empieza a correr despacio."}
+    ]
+  },
+  {
+    "numero": 23,
+    "fase": "Específica y lago",
+    "descarga": false,
+    "continuo_m": 750,
+    "sesiones": [
+      {"tipo": "carrera", "distancia_m": 4000, "titulo": "Carrera", "detalle": "4 km a ritmo cómodo, en el que puedas platicar."},
+      {"tipo": "natacion", "tipo_nado": "alberca", "distancia_m": 1500, "titulo": "Nado: ritmo", "detalle": "15 × 100 m con 20 s de descanso, sin llegar al máximo."},
+      {"tipo": "bici", "distancia_m": 16000, "titulo": "Bici", "detalle": "16 km a ritmo cómodo, en el que puedas platicar."},
+      {"tipo": "natacion", "tipo_nado": "aguas_abiertas", "distancia_m": 900, "titulo": "Simulacro: nado", "detalle": "150 m suaves para entrar en calor y 750 m un poco por debajo de tu ritmo de competencia, con el mismo equipo del evento. Sigue con la bici y la carrera."},
+      {"tipo": "combinada", "bici_m": 20000, "carrera_m": 5000, "titulo": "Simulacro: bici y carrera", "detalle": "Justo después del nado: 20 km de bici y 5 km de carrera, practicando los cambios. Quédate un poco por debajo de tu ritmo de competencia."}
+    ]
+  },
+  {
+    "numero": 24,
+    "fase": "Afinar",
+    "descarga": true,
+    "continuo_m": 500,
+    "sesiones": [
+      {"tipo": "natacion", "tipo_nado": "alberca", "distancia_m": 900, "titulo": "Nado: suave", "detalle": "9 × 100 m con 20 s de descanso."},
+      {"tipo": "carrera", "distancia_m": 4500, "titulo": "Carrera", "detalle": "4.5 km a ritmo cómodo, en el que puedas platicar."},
+      {"tipo": "bici", "distancia_m": 18000, "titulo": "Bici", "detalle": "Todo suave. 18 km a ritmo cómodo, en el que puedas platicar."},
+      {"tipo": "natacion", "tipo_nado": "aguas_abiertas", "distancia_m": 900, "titulo": "Aguas abiertas: mantenimiento", "detalle": "500 m sin parar y 400 m suaves practicando orientación."},
+      {"tipo": "combinada", "bici_m": 12000, "carrera_m": 2500, "titulo": "Combinada: bici y carrera", "detalle": "12 km de bici y, sin descansar, 2.5 km de carrera. Empieza a correr despacio."}
+    ]
+  },
+  {
+    "numero": 25,
+    "fase": "Afinar",
+    "descarga": false,
+    "continuo_m": 400,
+    "sesiones": [
+      {"tipo": "natacion", "tipo_nado": "alberca", "distancia_m": 800, "titulo": "Nado: suave", "detalle": "8 × 100 m con 20 s de descanso; los últimos dos, a ritmo de competencia."},
+      {"tipo": "carrera", "distancia_m": 4000, "titulo": "Carrera", "detalle": "4 km a ritmo cómodo, en el que puedas platicar."},
+      {"tipo": "bici", "distancia_m": 15000, "titulo": "Bici", "detalle": "15 km a ritmo cómodo, en el que puedas platicar."},
+      {"tipo": "natacion", "tipo_nado": "aguas_abiertas", "distancia_m": 700, "titulo": "Aguas abiertas: mantenimiento", "detalle": "400 m sin parar y 300 m suaves practicando orientación."},
+      {"tipo": "combinada", "bici_m": 10000, "carrera_m": 2000, "titulo": "Combinada: bici y carrera", "detalle": "10 km de bici y, sin descansar, 2 km de carrera. Empieza a correr despacio."}
+    ]
+  },
+  {
+    "numero": 26,
+    "fase": "Afinar",
+    "descarga": false,
+    "continuo_m": null,
+    "sesiones": [
+      {"tipo": "natacion", "tipo_nado": "alberca", "distancia_m": 500, "titulo": "Nado: activación", "detalle": "10 × 50 m sueltos con 30 s de descanso."},
+      {"tipo": "bici", "distancia_m": 10000, "titulo": "Bici", "detalle": "10 km suaves con 3 aceleraciones de 1 min. Revisa frenos, cambios y llantas."},
+      {"tipo": "carrera", "distancia_m": 2500, "titulo": "Carrera", "detalle": "2.5 km suaves con 3 aceleraciones de 20 s."},
+      {"tipo": "natacion", "tipo_nado": "aguas_abiertas", "distancia_m": 300, "titulo": "Reconocimiento del lago", "detalle": "300 m suaves en el lago del evento, si está permitido. Si no, hazlos en alberca."},
+      {"tipo": "evento", "titulo": "Triatlón sprint", "detalle": "Descansa los dos días anteriores. Empieza el nado con calma.", "natacion_m": 750, "bici_m": 20000, "carrera_m": 5000}
+    ]
+  }
+]

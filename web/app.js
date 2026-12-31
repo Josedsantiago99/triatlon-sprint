@@ -37,7 +37,7 @@ function mostrarSemana(semanas, dia) {
   const actual = semanas.find((s) => aDia(s.inicio) <= dia && dia <= aDia(s.fin));
   const texto = document.getElementById("semana");
   if (actual) {
-    texto.textContent = `Semana ${actual.numero} de ${semanas.length}`;
+    texto.textContent = `Semana ${actual.numero} de ${semanas.length}: ${actual.fase}${actual.descarga ? " (descarga)" : ""}`;
   } else if (dia < aDia(semanas[0].inicio)) {
     texto.textContent = `El plan de ${semanas.length} semanas empieza el ${fechaLarga(semanas[0].inicio)}`;
   } else {
@@ -47,6 +47,7 @@ function mostrarSemana(semanas, dia) {
     const marca = document.createElement("li");
     if (s === actual) marca.className = "actual";
     else if (aDia(s.fin) < dia) marca.className = "hecha";
+    marca.classList.toggle("descarga", s.descarga);
     return marca;
   }));
 }
@@ -151,19 +152,108 @@ function completarSemanas(volumen, dia) {
   return semanas;
 }
 
-function mostrarEstaSemana(semana) {
+// Agrega "de X" debajo de lo realizado, para compararlo con el plan.
+function agregarMeta(celda, texto) {
+  const meta = document.createElement("small");
+  meta.className = "suave";
+  meta.textContent = `de ${texto}`;
+  celda.append(meta);
+}
+
+function mostrarEstaSemana(semana, plan) {
   const filas = DISCIPLINAS.map((d) => {
     const v = semana[d];
     const tr = fila([NOMBRES[d], textoDistancia({ disciplina: d, ...v }), textoTiempo(v.tiempo_s), v.sesiones]);
+    if (plan) {
+      agregarMeta(tr.cells[1], textoDistancia({ disciplina: d, ...plan.planeado[d] }));
+      agregarMeta(tr.cells[3], plan.planeado[d].sesiones);
+    }
     tr.style.setProperty("--color", `var(--${d})`);
     tr.className = "con-color";
     return tr;
   });
   const total = fila(["Total", "", textoTiempo(semana.tiempo_s), semana.sesiones]);
   total.className = "total";
+  if (plan) agregarMeta(total.cells[3], DISCIPLINAS.reduce((n, d) => n + plan.planeado[d].sesiones, 0));
   document.getElementById("esta-semana").replaceChildren(...filas, total);
   document.getElementById("esfuerzo-semana").textContent =
     semana.sesiones ? `Esfuerzo promedio: ${semana.esfuerzo} de 10` : "Aún no hay sesiones esta semana.";
+}
+
+function listaDeSesiones(sesiones) {
+  return sesiones.map((s) => {
+    const item = document.createElement("li");
+    const titulo = document.createElement("strong");
+    titulo.textContent = s.titulo;
+    const detalle = document.createElement("p");
+    detalle.textContent = s.detalle;
+    item.append(titulo, detalle);
+    if (s.tipo_nado === "aguas_abiertas") {
+      const aviso = document.createElement("p");
+      aviso.className = "aviso";
+      aviso.textContent = "Nunca nades sin compañía. Usa boya y gorra visible, y cambia a alberca con mal clima o agua muy fría.";
+      item.append(aviso);
+    }
+    return item;
+  });
+}
+
+// Muestra las sesiones de la semana actual o, antes de empezar, las de la primera.
+function mostrarSesionesDelPlan(semanas, actual, dia) {
+  const semana = actual ?? (dia < aDia(semanas[0].inicio) ? semanas[0] : null);
+  if (!semana) return;
+  const titulo = document.getElementById("titulo-sesiones-plan");
+  titulo.hidden = false;
+  titulo.textContent = actual ? "Sesiones, en orden sugerido" : `Primera semana, desde el ${fechaCorta(semana.inicio)}`;
+  document.getElementById("sesiones-plan").replaceChildren(...listaDeSesiones(semana.sesiones));
+}
+
+function mostrarPlan(semanas, volumen, dia) {
+  const realizado = new Map(volumen.map((v) => [v.inicio, v]));
+  const nodos = [];
+  let fase = "";
+  for (const s of semanas) {
+    if (s.fase !== fase) {
+      fase = s.fase;
+      const titulo = document.createElement("h3");
+      titulo.textContent = fase;
+      nodos.push(titulo);
+    }
+    const bloque = document.createElement("details");
+    bloque.className = "semana-plan";
+    const resumen = document.createElement("summary");
+    const nombre = document.createElement("strong");
+    nombre.textContent = `Semana ${s.numero}`;
+    const fecha = document.createElement("span");
+    fecha.className = "suave";
+    const actual = aDia(s.inicio) <= dia && dia <= aDia(s.fin);
+    fecha.textContent = [` ${diaYMes(s.inicio)}`, s.descarga && "descarga", actual && "en curso"].filter(Boolean).join(" · ");
+    const metas = document.createElement("span");
+    metas.className = "metas";
+    metas.textContent = DISCIPLINAS
+      .map((d) => `${NOMBRES[d]} ${textoDistancia({ disciplina: d, ...s.planeado[d] })}`).join(" · ");
+    resumen.append(nombre, fecha, metas);
+    bloque.append(resumen);
+
+    if (aDia(s.inicio) <= dia) {
+      const hecho = realizado.get(s.inicio) ?? semanaVacia(s.inicio);
+      const comparacion = document.createElement("p");
+      comparacion.textContent = "Realizado: " + DISCIPLINAS.map((d) =>
+        `${NOMBRES[d]} ${textoDistancia({ disciplina: d, ...hecho[d] })} (${hecho[d].sesiones} de ${s.planeado[d].sesiones} sesiones)`).join(", ");
+      bloque.append(comparacion);
+    }
+    if (s.continuo_m) {
+      const meta = document.createElement("p");
+      meta.textContent = `Meta de nado sin parar: ${s.continuo_m} m`;
+      bloque.append(meta);
+    }
+    const lista = document.createElement("ol");
+    lista.className = "sesiones-plan";
+    lista.append(...listaDeSesiones(s.sesiones));
+    bloque.append(lista);
+    nodos.push(bloque);
+  }
+  document.getElementById("plan").replaceChildren(...nodos);
 }
 
 function mostrarTablas(semanas, sesiones) {
@@ -191,7 +281,10 @@ async function iniciar() {
     mostrarDistancias(datos.evento.distancias);
     mostrarSesiones(datos.sesiones);
     const semanas = completarSemanas(datos.volumen, dia);
-    mostrarEstaSemana(semanas.at(-1));
+    const actual = datos.semanas.find((s) => aDia(s.inicio) <= dia && dia <= aDia(s.fin));
+    mostrarEstaSemana(semanas.at(-1), actual);
+    mostrarSesionesDelPlan(datos.semanas, actual, dia);
+    mostrarPlan(datos.semanas, datos.volumen, dia);
     if (datos.sesiones.length) {
       document.getElementById("graficas").hidden = false;
       mostrarTablas(semanas, datos.sesiones);
