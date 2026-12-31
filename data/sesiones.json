@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "id": 3,
+    "fecha": "2026-12-30",
+    "disciplina": "natacion",
+    "tipo_nado": "alberca",
+    "distancia_m": 400,
+    "tiempo_s": 720,
+    "esfuerzo": 3
+  }
+]
