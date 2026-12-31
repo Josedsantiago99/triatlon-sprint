@@ -299,4 +299,9 @@ async function iniciar() {
   }
 }
 
+document.getElementById("pausa").addEventListener("click", (evento) => {
+  const pausada = document.getElementById("escena").classList.toggle("pausada");
+  evento.currentTarget.setAttribute("aria-label", pausada ? "Reanudar animación" : "Pausar animación");
+});
+
 iniciar();

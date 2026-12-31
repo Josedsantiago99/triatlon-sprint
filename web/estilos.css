@@ -1,57 +1,322 @@
 :root {
   color-scheme: light dark;
+  --fondo: #e6f0f8;
   --superficie: #ffffff;
-  --texto: #191919;
-  --texto-suave: #666666;
-  --linea: #dedede;
-  --natacion: #257de0;
-  --bici: #f47230;
-  --carrera: #00b894;
+  --texto: #10263b;
+  --texto-suave: #52667a;
+  --linea: #d5e0ea;
+  --natacion: #1f6fd6;
+  --bici: #eab000;
+  --carrera: #d9480f;
+  --contorno: #7a5a00;
+
+  /* Escena: amanecer */
+  --cielo-alto: #a9d4f5;
+  --cielo-medio: #dcecf4;
+  --cielo-bajo: #ffdcb8;
+  --astro: #ffc94d;
+  --monte-lejano: #a3bbd8;
+  --monte-cercano: #7c9fc4;
+  --nieve: #ffffff;
+  --pasto: #6ea37a;
+  --arbol: #3f7d63;
+  --tronco: #6a5140;
+  --lago: #2b7fd4;
+  --onda: #a9d4f5;
+  --carretera: #56677a;
+  --sendero: #d9ab7c;
+  --orilla: #e3c79b;
+  --figura: #10263b;
+  --figura-lejos: #3d5269;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --superficie: #191919;
-    --texto: #efefef;
-    --texto-suave: #9c9c9c;
-    --linea: #3a3a3a;
-    --natacion: #338ced;
-    --bici: #e76624;
-    --carrera: #00a888;
+    --fondo: #0b1620;
+    --superficie: #152430;
+    --texto: #eaf2f8;
+    --texto-suave: #9fb2c3;
+    --linea: #2b3e4e;
+    --natacion: #4a9bf5;
+    --bici: #f0b90b;
+    --carrera: #e8590c;
+    --contorno: #152430;
+
+    /* Escena: noche */
+    --cielo-alto: #081320;
+    --cielo-medio: #14263a;
+    --cielo-bajo: #34567e;
+    --astro: #f4ecd2;
+    --monte-lejano: #243f5f;
+    --monte-cercano: #1b314c;
+    --nieve: #6f8aa8;
+    --pasto: #1b3b3a;
+    --arbol: #122b2c;
+    --tronco: #0e2122;
+    --lago: #164a82;
+    --onda: #6fa6dd;
+    --carretera: #37485a;
+    --sendero: #705644;
+    --orilla: #5d5342;
+    --figura: #eaf2f8;
+    --figura-lejos: #9db3c7;
   }
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 
 body {
   margin: 0;
-  background: var(--superficie);
+  background: var(--fondo);
   color: var(--texto);
   font: 1rem/1.5 system-ui, sans-serif;
 }
 
 main {
-  max-width: 44rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  max-width: 68rem;
   margin: 0 auto;
-  padding: 1.5rem max(1rem, env(safe-area-inset-left)) 3rem;
+  padding: 0 max(0.75rem, env(safe-area-inset-right)) 3rem max(0.75rem, env(safe-area-inset-left));
 }
 
 h1, h2, p, ul, ol { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
-h1 { font-size: 1.25rem; line-height: 1.3; }
-h2 { font-size: 1.125rem; margin-bottom: 0.75rem; }
-section { margin-top: 2.5rem; }
+h1 { font-size: 1.125rem; line-height: 1.3; }
+h2 { font-size: 1.25rem; line-height: 1.3; margin-bottom: 0.75rem; }
 .suave { color: var(--texto-suave); }
 
+.tarjeta {
+  min-width: 0;
+  padding: 1.25rem 1rem;
+  border-radius: 1.25rem;
+  background: var(--superficie);
+}
+.graficas { display: contents; }
+
+/* La primera tarjeta se encima en la escena */
+.inicio { position: relative; margin-top: -2rem; }
+.inicio .avance { margin-top: 0; }
+
+@media (min-width: 60rem) {
+  main {
+    grid-template: "inicio inicio" auto "semana recientes" auto "semana evento" 1fr / minmax(0, 1fr) minmax(0, 1fr);
+    padding-inline: 1.5rem;
+  }
+  .tarjeta { padding: 1.5rem; }
+  .inicio { grid-area: inicio; }
+  .semana { grid-area: semana; }
+  .recientes { grid-area: recientes; }
+  .evento { grid-area: evento; }
+  .volumen, .ritmos, .plan { grid-column: 1 / -1; }
+  #graficas-ritmo { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 0 1.5rem; align-items: end; }
+}
+
+/* ---------- Escena del encabezado ---------- */
+
+.escena {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(var(--cielo-alto), var(--cielo-medio) 45%, var(--cielo-bajo) calc(100% - 7rem));
+}
+.cielo {
+  position: relative;
+  padding: 1.25rem 1rem 15.5rem;
+  text-align: center;
+}
 .dias {
   display: block;
-  font-size: clamp(5.5rem, 32vw, 11rem);
-  font-weight: 750;
+  font-size: clamp(7.5rem, 40vw, 13rem);
+  font-weight: 800;
   line-height: 0.95;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.05em;
 }
 .dias:empty { display: none; }
-.dias-texto { font-size: 1.25rem; }
+.dias-texto { font-size: 1.375rem; font-weight: 650; }
+
+/* El dibujo mide siempre lo mismo y se centra; la pantalla solo muestra más o menos paisaje. */
+.paisaje {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 3200px;
+  height: 280px;
+  margin-left: -1600px;
+  overflow: visible;
+}
+.astro { fill: var(--astro); }
+.halo { fill: var(--astro); opacity: 0.25; }
+.estrellas, .crateres { display: none; }
+.estrellas path { stroke: #ffffff; stroke-width: 3; stroke-linecap: round; }
+.crateres { fill: #d8cfb2; }
+@media (prefers-color-scheme: dark) {
+  .estrellas, .crateres { display: inline; }
+  .halo { opacity: 0.12; }
+}
+
+.monte-lejano { fill: var(--monte-lejano); }
+.monte-cercano { fill: var(--monte-cercano); }
+.nieve { fill: var(--nieve); }
+.pasto { fill: var(--pasto); }
+.pino, .copa { fill: var(--arbol); }
+.tronco { stroke: var(--tronco); stroke-width: 5; }
+.valla { fill: none; stroke: var(--tronco); stroke-width: 3; }
+.carretera { fill: var(--carretera); }
+.raya { stroke: var(--bici); stroke-width: 3; stroke-dasharray: 26 22; }
+.sendero { fill: var(--sendero); }
+.piedras { stroke: var(--orilla); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 0.1 37 0.1 61; }
+.orilla { fill: var(--orilla); }
+.agua { fill: var(--lago); }
+.agua-frente { fill: var(--lago); opacity: 0.6; }
+.ondas path { fill: none; stroke: var(--onda); stroke-width: 2.5; stroke-linecap: round; }
+.junco { fill: none; stroke: var(--arbol); stroke-width: 3; stroke-linecap: round; }
+.poste { stroke: var(--figura); stroke-width: 5; }
+.meta { fill: var(--carrera); }
+.meta-texto { fill: #ffffff; font-size: 17px; font-weight: 800; letter-spacing: 0.08em; }
+
+.miembro, .torso { fill: none; stroke: var(--figura); stroke-linecap: round; stroke-linejoin: round; }
+.miembro { stroke-width: 8; }
+.torso { stroke-width: 14; }
+.lejos .miembro { stroke: var(--figura-lejos); }
+.cabeza { fill: var(--figura); }
+.gorra.azul { fill: var(--natacion); }
+.gorra.amarillo { fill: var(--bici); }
+.gorra.naranja { fill: var(--carrera); }
+.rueda circle { fill: none; stroke: var(--figura); stroke-width: 4; }
+.rueda path { stroke: var(--figura-lejos); stroke-width: 1.5; }
+.cuadro { fill: none; stroke: var(--bici); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+.biela path { stroke: var(--figura); stroke-width: 4; stroke-linecap: round; }
+.espuma { fill: #ffffff; }
+
+/* Pose fija: es la que se ve con "reducir movimiento" */
+.ciclista, .corredor { opacity: 0; }
+.brazo-nado { transform: rotate(300deg); }
+.brazo-nado.dos { transform: rotate(130deg); }
+.brazo-nado.dos .codo-nado { transform: rotate(50deg); }
+
+.pausa {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  display: none;
+  padding: 0.625rem;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--texto);
+  cursor: pointer;
+}
+.pausa svg { display: block; fill: currentColor; }
+.pausa:focus-visible { outline: 3px solid var(--texto); }
+.icono-seguir, .pausada .icono-pausa { display: none; }
+.pausada .icono-seguir { display: inline; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .pausa { display: block; }
+
+  /* Todo el recorrido dura 24 s: 8 s por disciplina, empezando a mitad del lago */
+  .capa-terreno { animation: recorrido 24s linear infinite; will-change: transform; }
+  .capa-montanas { animation: montanas 24s linear infinite; will-change: transform; }
+  .nadador { animation: turno-nado 24s linear infinite; }
+  .ciclista { animation: turno-bici 24s linear infinite; }
+  .corredor { animation: turno-carrera 24s linear infinite; }
+
+  .brazo-nado { animation: brazada 1.8s linear infinite; }
+  .codo-nado { animation: codo 1.8s linear infinite; }
+  .brazo-nado.dos, .dos .codo-nado { animation-delay: -0.9s; }
+  .patada { animation: patada 0.5s ease-in-out infinite alternate; }
+  .patada.dos { animation-delay: -0.5s; }
+  .flota { animation: flotar 1.8s ease-in-out infinite alternate; }
+  .espuma { animation: salpicar 0.5s ease-in-out infinite alternate; }
+
+  .rueda { animation: girar 0.75s linear infinite; }
+  .biela { animation: girar 1s linear infinite; }
+  .muslo-bici { animation: pedal-muslo 1s linear infinite; }
+  .rodilla-bici { animation: pedal-rodilla 1s linear infinite; }
+  .muslo-bici.lejos, .muslo-bici.lejos .rodilla-bici { animation-delay: -0.5s; }
+
+  .muslo { animation: zancada 0.7s ease-in-out infinite; }
+  .rodilla { animation: rodilla 0.7s linear infinite; }
+  .muslo.dos, .muslo.dos .rodilla { animation-delay: -0.35s; }
+  .brazo { animation: balanceo 0.7s ease-in-out infinite; }
+  .brazo.dos { animation-delay: -0.35s; }
+  .rebote { animation: rebote 0.35s ease-in-out infinite alternate; }
+
+  .pausada * { animation-play-state: paused !important; }
+}
+
+@keyframes recorrido {
+  0% { transform: translateX(0); }
+  16.667% { transform: translateX(-350px); }
+  50% { transform: translateX(-1950px); }
+  83.333% { transform: translateX(-2950px); }
+  100% { transform: translateX(-3300px); }
+}
+@keyframes montanas { to { transform: translateX(-1200px); } }
+
+@keyframes turno-nado {
+  0%, 15.8% { opacity: 1; transform: none; }
+  16.7%, 83.3% { opacity: 0; transform: translateY(-8px); }
+  84.2%, 100% { opacity: 1; transform: none; }
+}
+@keyframes turno-bici {
+  0%, 15.9% { opacity: 0; transform: translateY(8px); }
+  16.8%, 49.4% { opacity: 1; transform: none; }
+  50.3%, 100% { opacity: 0; transform: translateY(8px); }
+}
+@keyframes turno-carrera {
+  0%, 49.6% { opacity: 0; transform: translateY(8px); }
+  50.5%, 82.6% { opacity: 1; transform: none; }
+  83.5%, 100% { opacity: 0; transform: translateY(8px); }
+}
+
+@keyframes brazada { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes codo { 0%, 25%, 80%, 100% { transform: rotate(0deg); } 50% { transform: rotate(70deg); } }
+@keyframes patada { from { transform: rotate(-11deg); } to { transform: rotate(9deg); } }
+@keyframes flotar { from { transform: translateY(-1px) rotate(-1.5deg); } to { transform: translateY(2px) rotate(1.5deg); } }
+@keyframes salpicar { from { transform: translateY(3px); opacity: 0.4; } to { transform: translateY(-4px); opacity: 1; } }
+
+@keyframes girar { to { transform: rotate(360deg); } }
+/* Ángulos calculados para que el pie siga al pedal en cada posición */
+@keyframes pedal-muslo {
+  0% { transform: rotate(-70.8deg); }
+  8.33% { transform: rotate(-73.4deg); }
+  16.67% { transform: rotate(-69.3deg); }
+  25% { transform: rotate(-60.3deg); }
+  33.33% { transform: rotate(-49.2deg); }
+  41.67% { transform: rotate(-39.2deg); }
+  50% { transform: rotate(-33.7deg); }
+  58.33% { transform: rotate(-33.6deg); }
+  66.67% { transform: rotate(-37.2deg); }
+  75% { transform: rotate(-43.6deg); }
+  83.33% { transform: rotate(-52.4deg); }
+  91.67% { transform: rotate(-62.5deg); }
+  100% { transform: rotate(-70.8deg); }
+}
+@keyframes pedal-rodilla {
+  0% { transform: rotate(105.8deg); }
+  8.33% { transform: rotate(98.3deg); }
+  16.67% { transform: rotate(85.3deg); }
+  25% { transform: rotate(69.8deg); }
+  33.33% { transform: rotate(54.9deg); }
+  41.67% { transform: rotate(44.7deg); }
+  50% { transform: rotate(44.3deg); }
+  58.33% { transform: rotate(54.0deg); }
+  66.67% { transform: rotate(68.8deg); }
+  75% { transform: rotate(84.4deg); }
+  83.33% { transform: rotate(97.6deg); }
+  91.67% { transform: rotate(105.5deg); }
+  100% { transform: rotate(105.8deg); }
+}
+
+@keyframes zancada { 0%, 100% { transform: rotate(-42deg); } 50% { transform: rotate(30deg); } }
+@keyframes rodilla { 0%, 100% { transform: rotate(18deg); } 25% { transform: rotate(12deg); } 50% { transform: rotate(30deg); } 75% { transform: rotate(98deg); } }
+@keyframes balanceo { 0%, 100% { transform: rotate(42deg); } 50% { transform: rotate(-38deg); } }
+@keyframes rebote { from { transform: translateY(2px); } to { transform: translateY(-4px); } }
+
+/* ---------- Contenido ---------- */
 
 /* Una marca por semana del plan */
 .avance {
@@ -67,8 +332,8 @@ section { margin-top: 2.5rem; }
   background: var(--linea);
 }
 .avance .descarga { height: 0.75rem; }
-.avance .hecha { background: var(--texto-suave); }
-.avance .actual { background: var(--natacion); }
+.avance .hecha { background: color-mix(in srgb, var(--texto-suave) 60%, var(--linea)); }
+.avance .actual { background: var(--texto); }
 
 .distancias li {
   display: flex;
@@ -93,14 +358,14 @@ section { margin-top: 2.5rem; }
   display: block;
   margin-top: 1.5rem;
   padding: 0.875rem 1.5rem;
-  border-radius: 0.5rem;
+  border-radius: 999px;
   background: var(--texto);
   color: var(--superficie);
   font-weight: 650;
   text-align: center;
   text-decoration: none;
 }
-.boton:focus-visible { outline: 3px solid var(--natacion); outline-offset: 3px; }
+.boton:focus-visible { outline: 3px solid var(--texto); outline-offset: 3px; }
 @media (min-width: 40rem) { .boton { display: inline-block; } }
 
 .sesiones li {
@@ -146,9 +411,17 @@ section { margin-top: 2.5rem; }
   border-radius: 2px;
   background: var(--color);
 }
+@media (max-width: 23rem) {
+  h1 { font-size: 1rem; }
+  .tarjeta { padding-inline: 0.75rem; }
+  .tabla { font-size: 0.875rem; }
+  .tabla thead th { font-size: 0.75rem; }
+  .tabla th, .tabla td { padding-left: 0.375rem; }
+  .tabla .con-color th::before { margin-right: 0.375rem; }
+}
 #esfuerzo-semana { margin-top: 0.5rem; }
 .desplazable { overflow-x: auto; }
-.desplazable .tabla { font-size: 0.8125rem; }
+.desplazable .tabla, .desplazable .tabla thead th { font-size: 0.8125rem; }
 .desplazable .tabla th, .desplazable .tabla td { padding-left: 0.375rem; }
 .desplazable .tabla th:first-child { padding-left: 0; }
 
@@ -177,8 +450,10 @@ summary { padding: 0.5rem 0; cursor: pointer; }
 .grafica .reja { stroke: var(--linea); }
 .grafica .guia { stroke: var(--texto-suave); }
 .grafica .linea { fill: none; stroke: var(--color); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.grafica .contorno { fill: none; stroke: var(--contorno); stroke-width: 4.5; stroke-linejoin: round; stroke-linecap: round; }
 .grafica .marca { fill: var(--color); }
 .grafica .punto { fill: var(--color); stroke: var(--superficie); stroke-width: 2; }
+.grafica.de-bici .punto { stroke: var(--contorno); stroke-width: 1.5; }
 .grafica .hueco { fill: var(--superficie); stroke: var(--color); }
 .grafica .atenuada { opacity: 0.45; }
 

@@ -171,7 +171,7 @@ function graficarRitmos(contenedor, sesiones) {
     bloque.append(titulo);
     if (disciplina === "natacion") bloque.append(leyendaDeNado());
     const grafica = document.createElement("div");
-    grafica.className = "grafica";
+    grafica.className = `grafica de-${disciplina}`;
     bloque.append(grafica);
     contenedor.append(bloque);
     graficarRitmo(grafica, disciplina, propias);
@@ -230,7 +230,9 @@ function graficarRitmo(contenedor, disciplina, sesiones) {
     // En natación, alberca y aguas abiertas son líneas separadas.
     for (const tipo of new Set(sesiones.map((s) => s.tipo_nado))) {
       const puntos = sesiones.flatMap((s, i) => (s.tipo_nado === tipo ? [`${xs[i]},${y(s.ritmo)}`] : []));
-      svg.append(pieza("polyline", { class: "linea", style: color, points: puntos.join(" ") }));
+      const points = puntos.join(" ");
+      if (esBici) svg.append(pieza("polyline", { class: "contorno", points })); // El amarillo necesita borde en modo claro.
+      svg.append(pieza("polyline", { class: "linea", style: color, points }));
     }
     const puntos = sesiones.map((s, i) => pieza("circle", {
       class: s.tipo_nado === "aguas_abiertas" ? "punto hueco" : "punto", style: color, cx: xs[i], cy: y(s.ritmo), r: radio,
