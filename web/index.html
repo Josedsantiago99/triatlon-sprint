@@ -10,20 +10,102 @@
   <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
-  <main>
-    <header>
-      <h1>Bitácora de triatlón sprint</h1>
-      <p id="fecha-evento" class="suave">4 de julio de 2027</p>
-    </header>
+  <header class="escena" id="escena">
+    <!-- Escena decorativa. El terreno avanza en ciclo: lago, carretera, sendero y otra vez lago. -->
+    <svg class="paisaje" viewBox="0 0 3200 280" width="3200" height="280" aria-hidden="true" focusable="false">
+      <defs>
+        <g id="montanas">
+          <path class="monte-lejano" d="M0,170L110,84L190,132L320,46L430,120L520,78L640,140L770,58L880,128L980,88L1090,142L1200,170V200H0Z"/>
+          <path class="nieve" d="M320,46l-31,20l17,4l12,-7l14,10l16,-5zM770,58l-30,19l17,4l12,-6l13,9l16,-5z"/>
+          <path class="monte-cercano" d="M0,170C90,120 150,118 230,150S400,108 500,142S690,112 780,146S980,110 1060,140S1160,164 1200,170V200H0Z"/>
+        </g>
+        <g id="terreno">
+          <rect class="pasto" x="-350" y="190" width="3301" height="90"/>
+          <path class="pino" d="M-430,121l21,31.5h-8.4l14,28h-53.2l14,-28h-8.4z"/><path class="tronco" d="M-430,179.8V191"/><path class="pino" d="M-398,143l14.4,21.6h-5.76l9.6,19.2h-36.48l9.6,-19.2h-5.76z"/><path class="tronco" d="M-398,183.32V191"/><path class="pino" d="M430,129l18.6,27.9h-7.44l12.4,24.8h-47.12l12.4,-24.8h-7.44z"/><path class="tronco" d="M430,181.08V191"/><path class="pino" d="M470,107l25.2,37.8h-10.08l16.8,33.6h-63.84l16.8,-33.6h-10.08z"/><path class="tronco" d="M470,177.56V191"/><path class="tronco" d="M760,158V191"/><ellipse class="copa" cx="760" cy="147.44" rx="19.8" ry="23.76"/><path class="pino" d="M1010,135l16.8,25.2h-6.72l11.2,22.4h-42.56l11.2,-22.4h-6.72z"/><path class="tronco" d="M1010,182.04V191"/><path class="tronco" d="M1230,154V191"/><ellipse class="copa" cx="1230" cy="142.16" rx="22.2" ry="26.64"/><path class="tronco" d="M1290,164V191"/><ellipse class="copa" cx="1290" cy="155.36" rx="16.2" ry="19.44"/><path class="pino" d="M1540,113l23.4,35.1h-9.36l15.6,31.2h-59.28l15.6,-31.2h-9.36z"/><path class="tronco" d="M1540,178.52V191"/><path class="pino" d="M1575,137l16.2,24.3h-6.48l10.8,21.6h-41.04l10.8,-21.6h-6.48z"/><path class="tronco" d="M1575,182.36V191"/><path class="tronco" d="M1800,160V191"/><ellipse class="copa" cx="1800" cy="150.08" rx="18.6" ry="22.32"/><path class="pino" d="M2030,105l25.8,38.7h-10.32l17.2,34.4h-65.36l17.2,-34.4h-10.32z"/><path class="tronco" d="M2030,177.24V191"/><path class="pino" d="M2075,129l18.6,27.9h-7.44l12.4,24.8h-47.12l12.4,-24.8h-7.44z"/><path class="tronco" d="M2075,181.08V191"/><path class="tronco" d="M2210,156V191"/><ellipse class="copa" cx="2210" cy="144.8" rx="21" ry="25.2"/><path class="pino" d="M2390,99l27.6,41.4h-11.04l18.4,36.8h-69.92l18.4,-36.8h-11.04z"/><path class="tronco" d="M2390,176.28V191"/><path class="pino" d="M2430,125l19.8,29.7h-7.92l13.2,26.4h-50.16l13.2,-26.4h-7.92z"/><path class="tronco" d="M2430,180.44V191"/><path class="pino" d="M2465,111l24,36h-9.6l16,32h-60.8l16,-32h-9.6z"/><path class="tronco" d="M2465,178.2V191"/><path class="tronco" d="M2640,159V191"/><ellipse class="copa" cx="2640" cy="148.76" rx="19.2" ry="23.04"/><path class="pino" d="M2760,117l22.2,33.3h-8.88l14.8,29.6h-56.24l14.8,-29.6h-8.88z"/><path class="tronco" d="M2760,179.16V191"/><path class="valla" d="M900,176v16M940,176v16M980,176v16M1020,176v16M1060,176v16M1100,176v16M1140,176v16M1180,176v16M900,181H1180"/>
+          <rect class="carretera" x="384" y="192" width="1566" height="26"/>
+          <path class="raya" d="M400,206H1940"/>
+          <rect class="sendero" x="1950" y="192" width="966" height="22"/>
+          <path class="piedras" d="M1990,204H2900"/>
+          <path class="agua" d="M-350,197H350V280H-350Z"/>
+          <path class="orilla" d="M-352,190h22c-6,30 -4,58 -10,90h-12zM350,190h-20c6,30 4,58 10,90h10z"/>
+          <path class="poste" d="M2838,196V70"/>
+        </g>
+        <g id="frente">
+          <path class="agua-frente" d="M-334,198q12,-5 24,0t24,0t24,0t24,0t24,0t24,0t24,0t24,0t24,0t24,0t24,0t24,0t24,0t24,0t24,0t24,0t24,0t24,0t24,0t24,0t24,0t24,0t24,0t24,0t24,0t24,0t24,0H334c4,28 2,54 6,82H-340c4,-28 2,-54 6,-82z"/>
+          <g class="ondas"><path d="M-250,214q12,-5 24,0t24,0"/><path d="M-150,236q12,-5 24,0t24,0"/><path d="M-40,222q12,-5 24,0t24,0"/><path d="M60,246q12,-5 24,0t24,0"/><path d="M150,216q12,-5 24,0t24,0"/><path d="M230,238q12,-5 24,0t24,0"/><path d="M-210,256q12,-5 24,0t24,0"/><path d="M20,264q12,-5 24,0t24,0"/><path d="M180,262q12,-5 24,0t24,0"/></g>
+          <path class="junco" d="M-352,212q-3,-22 -4.8,-34"/><path class="junco" d="M-344,212q2,-22 3.2,-44"/><path class="junco" d="M-336,212q4,-22 6.4,-30"/><path class="junco" d="M338,212q-3,-22 -4.8,-32"/><path class="junco" d="M346,212q2,-22 3.2,-46"/><path class="junco" d="M354,212q4,-22 6.4,-34"/>
+          <path class="poste" d="M2862,214V70"/>
+          <rect class="meta" x="2800" y="54" width="100" height="28" rx="4"/>
+          <text class="meta-texto" x="2850" y="74" text-anchor="middle">META</text>
+        </g>
+      </defs>
 
-    <section class="cuenta" aria-label="Cuenta regresiva">
+      <g class="estrellas"><path d="M1290,34h.1M1335,92h.1M1398,22h.1M1440,76h.1M1422,-60h.1M1786,-36h.1M1412,-168h.1M1780,-150h.1M1300,-90h.1M1210,-20h.1M1140,-130h.1M1000,-60h.1M900,-150h.1M1900,-90h.1M1990,-20h.1M2080,-140h.1M2200,-60h.1M2350,-110h.1M780,-40h.1M1802,40h.1M1868,74h.1M1935,26h.1M1120,58h.1M1030,24h.1M940,80h.1M2050,60h.1M2160,30h.1M2280,84h.1M820,36h.1M700,70h.1M2400,40h.1M560,28h.1M2540,72h.1M420,60h.1M2700,34h.1"/></g>
+      <g transform="translate(1716 98)">
+        <circle class="halo" r="46"/>
+        <circle class="astro" r="32"/>
+        <g class="crateres"><circle cx="-9" cy="-8" r="6"/><circle cx="10" cy="6" r="8"/><circle cx="-8" cy="14" r="4"/></g>
+      </g>
+
+      <g transform="translate(1600 0)">
+        <g class="capa-montanas"><use href="#montanas" x="-2400"/><use href="#montanas" x="-1200"/><use href="#montanas"/><use href="#montanas" x="1200"/><use href="#montanas" x="2400"/></g>
+        <g class="capa-terreno"><use href="#terreno" x="-3300"/><use href="#terreno"/><use href="#terreno" x="3300"/></g>
+
+        <g class="figura nadador"><g transform="translate(0 193)"><g class="flota">
+          <g transform="translate(20 0)"><g class="brazo-nado lejos"><path class="miembro" d="M0,0V17"/><g transform="translate(0 17)"><g class="codo-nado"><path class="miembro" d="M0,0V17"/></g></g></g></g>
+          <g transform="translate(-20 5)"><g class="patada lejos"><path class="miembro" d="M0,0L-36,3"/></g><g class="patada dos"><path class="miembro" d="M0,0L-36,3"/></g></g>
+          <path class="torso" d="M18,1L-18,5"/>
+          <circle class="cabeza" cx="37" cy="-3" r="10"/>
+          <path class="gorra azul" d="M27.6,-1A10,10 0 1 1 46,-7Q37,-7 27.6,-1Z"/>
+          <g transform="translate(18 0)"><g class="brazo-nado dos"><path class="miembro" d="M0,0V17"/><g transform="translate(0 17)"><g class="codo-nado"><path class="miembro" d="M0,0V17"/></g></g></g></g>
+          <g class="espuma"><circle cx="-60" cy="-1" r="3.5"/><circle cx="-68" cy="-6" r="2.5"/><circle cx="-53" cy="-8" r="2"/></g>
+        </g></g></g>
+
+        <g class="figura ciclista"><g transform="translate(0 180)">
+          <g transform="translate(-14 -38)"><g class="muslo-bici lejos"><path class="miembro" d="M0,0V27"/><g transform="translate(0 27)"><g class="rodilla-bici"><path class="miembro" d="M0,0V27h6"/></g></g></g></g>
+          <g transform="translate(-36 0)"><g class="rueda"><circle r="24"/><path d="M-24,0H24M0,-24V24M-17,-17L17,17M-17,17L17,-17"/></g></g>
+          <g transform="translate(36 0)"><g class="rueda"><circle r="24"/><path d="M-24,0H24M0,-24V24M-17,-17L17,17M-17,17L17,-17"/></g></g>
+          <path class="cuadro" d="M-36,0L-4,2L25,-26L-13,-28L-36,0M-4,2L-15,-35M36,0L23,-34L33,-37M-21,-35H-9"/>
+          <g transform="translate(-4 2)"><g class="biela"><path d="M0,-9V9"/></g></g>
+          <path class="torso" d="M-13,-40L14,-61"/>
+          <path class="miembro" d="M14,-60L20,-45L33,-39"/>
+          <circle class="cabeza" cx="27" cy="-73" r="10"/>
+          <path class="gorra amarillo" d="M15,-73A12,12 0 0 1 39,-75Q27,-79 15,-73Z"/>
+          <g transform="translate(-14 -38)"><g class="muslo-bici"><path class="miembro" d="M0,0V27"/><g transform="translate(0 27)"><g class="rodilla-bici"><path class="miembro" d="M0,0V27h6"/></g></g></g></g>
+        </g></g>
+
+        <g class="figura corredor"><g transform="translate(0 150)"><g class="rebote">
+          <g transform="translate(6 -30)"><g class="brazo lejos"><path class="miembro" d="M0,0V17L15,12"/></g></g>
+          <g class="muslo lejos"><path class="miembro" d="M0,0V25"/><g transform="translate(0 25)"><g class="rodilla"><path class="miembro" d="M0,0V25h7"/></g></g></g>
+          <path class="torso" d="M0,-2L6,-31"/>
+          <circle class="cabeza" cx="11" cy="-50" r="10"/>
+          <path class="gorra naranja" d="M1,-50A10,10 0 0 1 21,-52L29,-50Q14,-54 1,-50Z"/>
+          <g class="muslo dos"><path class="miembro" d="M0,0V25"/><g transform="translate(0 25)"><g class="rodilla"><path class="miembro" d="M0,0V25h7"/></g></g></g>
+          <g transform="translate(6 -30)"><g class="brazo dos"><path class="miembro" d="M0,0V17L15,12"/></g></g>
+        </g></g></g>
+
+        <g class="capa-terreno"><use href="#frente" x="-3300"/><use href="#frente"/><use href="#frente" x="3300"/></g>
+      </g>
+    </svg>
+
+    <div class="cielo">
+      <h1>Bitácora de triatlón sprint</h1>
       <p id="cuenta"><span id="dias" class="dias">&nbsp;</span> <span id="dias-texto" class="dias-texto">Cargando…</span></p>
+      <p id="fecha-evento">4 de julio de 2027</p>
+    </div>
+    <button id="pausa" class="pausa" type="button" aria-label="Pausar animación">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path class="icono-pausa" d="M7,5h3.5v14H7zM13.5,5H17v14h-3.5z"/><path class="icono-seguir" d="M8,5l11,7l-11,7z"/></svg>
+    </button>
+  </header>
+
+  <main>
+    <section class="tarjeta inicio" aria-label="Avance del plan">
       <ol id="avance" class="avance" aria-hidden="true"></ol>
       <p id="semana" class="suave"></p>
       <a class="boton" href="https://github.com/Josedsantiago99/triatlon-sprint/issues/new?template=sesion.yml">Registrar sesión</a>
     </section>
 
-    <section aria-labelledby="titulo-esta-semana">
+    <section class="tarjeta semana" aria-labelledby="titulo-esta-semana">
       <h2 id="titulo-esta-semana">Mi semana de entrenamiento</h2>
       <table class="tabla">
         <thead><tr><th scope="col">Disciplina</th><th scope="col">Distancia</th><th scope="col">Tiempo</th><th scope="col">Sesiones</th></tr></thead>
@@ -34,8 +116,8 @@
       <ol id="sesiones-plan" class="sesiones-plan"></ol>
     </section>
 
-    <div id="graficas" hidden>
-      <section aria-labelledby="titulo-volumen">
+    <div id="graficas" class="graficas" hidden>
+      <section class="tarjeta volumen" aria-labelledby="titulo-volumen">
         <h2 id="titulo-volumen">Tiempo por semana</h2>
         <ul class="leyenda">
           <li><i style="--color: var(--natacion)"></i>Natación</li>
@@ -54,7 +136,7 @@
         </details>
       </section>
 
-      <section aria-labelledby="titulo-ritmos">
+      <section class="tarjeta ritmos" aria-labelledby="titulo-ritmos">
         <h2 id="titulo-ritmos">Ritmo por sesión</h2>
         <p class="suave">Más arriba es más rápido.</p>
         <div id="graficas-ritmo"></div>
@@ -70,20 +152,20 @@
       </section>
     </div>
 
-    <section aria-labelledby="titulo-sesiones">
+    <section class="tarjeta recientes" aria-labelledby="titulo-sesiones">
       <h2 id="titulo-sesiones">Sesiones recientes</h2>
       <ul id="sesiones" class="sesiones"></ul>
       <p id="sin-sesiones" hidden>Todavía no hay sesiones. Registra la primera cuando termines de entrenar.</p>
     </section>
 
-    <section aria-labelledby="titulo-plan">
+    <section class="tarjeta plan" aria-labelledby="titulo-plan">
       <h2 id="titulo-plan">Plan de 26 semanas</h2>
       <p class="suave">Las semanas de descarga bajan cerca de 30 % para que te recuperes. Si no alcanzas una meta de nado, repite la semana.</p>
       <div id="plan"></div>
       <p class="suave nota">Es una guía general. Ante dolor o una condición médica, consulta a un profesional.</p>
     </section>
 
-    <section aria-labelledby="titulo-distancias">
+    <section class="tarjeta evento" aria-labelledby="titulo-distancias">
       <h2 id="titulo-distancias">El evento</h2>
       <ul id="distancias" class="distancias"></ul>
     </section>
