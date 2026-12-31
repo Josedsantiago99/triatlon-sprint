@@ -1,0 +1,10 @@
+{
+  "nombre": "Triatlón sprint",
+  "fecha": "2027-07-04",
+  "inicio_plan": "2027-01-04",
+  "distancias": [
+    { "disciplina": "natacion", "nombre": "Natación en lago", "valor": "750 m" },
+    { "disciplina": "bici", "nombre": "Bici", "valor": "20 km" },
+    { "disciplina": "carrera", "nombre": "Carrera", "valor": "5 km" }
+  ]
+}
