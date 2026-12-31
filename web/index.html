@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Bitácora de entrenamiento para un triatlón sprint el 4 de julio de 2027.">
+  <title>Bitácora de triatlón sprint</title>
+  <link rel="icon" href="icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Bitácora de triatlón sprint</h1>
+      <p id="fecha-evento" class="suave">4 de julio de 2027</p>
+    </header>
+
+    <section class="cuenta" aria-label="Cuenta regresiva">
+      <p id="cuenta"><span id="dias" class="dias">&nbsp;</span> <span id="dias-texto" class="dias-texto">Cargando…</span></p>
+      <ol id="avance" class="avance" aria-hidden="true"></ol>
+      <p id="semana" class="suave"></p>
+    </section>
+
+    <section aria-labelledby="titulo-distancias">
+      <h2 id="titulo-distancias">El evento</h2>
+      <ul id="distancias" class="distancias"></ul>
+    </section>
+
+    <section aria-labelledby="titulo-sesiones">
+      <h2 id="titulo-sesiones">Sesiones</h2>
+      <p>Todavía no hay sesiones registradas.</p>
+    </section>
+  </main>
+  <script src="app.js" defer></script>
+</body>
+</html>
