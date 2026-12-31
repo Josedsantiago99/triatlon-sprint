@@ -5,6 +5,8 @@ import shutil
 from datetime import date, timedelta
 from pathlib import Path
 
+from calculos import ritmo, volumen_semanal
+
 RAIZ = Path(__file__).resolve().parent.parent
 
 
@@ -38,7 +40,11 @@ def construir(raiz=RAIZ, destino=None):
             date.fromisoformat(evento["inicio_plan"]),
             date.fromisoformat(evento["fecha"]),
         ),
-        "sesiones": sorted(sesiones, key=lambda s: (s["fecha"], s["id"]), reverse=True),
+        "sesiones": [
+            {**s, "ritmo": round(ritmo(s), 2)}
+            for s in sorted(sesiones, key=lambda s: (s["fecha"], s["id"]), reverse=True)
+        ],
+        "volumen": volumen_semanal(sesiones),
     }
     if destino.exists():
         shutil.rmtree(destino)
